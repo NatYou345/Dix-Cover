@@ -1,0 +1,7 @@
+.cheat-btn-theme{
+    position: absolute;
+    right: 0px;
+    z-index: 2;
+    justify-content: end;
+    text-align: right;
+}
