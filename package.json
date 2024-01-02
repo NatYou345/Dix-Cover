@@ -18,7 +18,7 @@
     "react-bootstrap": "^2.1.2",
     "react-dom": "^16.14.0",
     "react-leaflet": "^3.2.5",
-    "react-router-dom": "^5.2.0",
+    "react-router-dom": "^6.21.1",
     "react-scripts": "^5.0.1"
   },
   "scripts": {
