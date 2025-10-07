@@ -1,5 +1,36 @@
 This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
 
+## Security Fixes Applied
+
+This project has been updated to fix several critical security vulnerabilities:
+
+### 1. SQL Injection Prevention
+- All database queries now use parameterized queries to prevent SQL injection attacks
+- User input is properly escaped before being used in SQL queries
+
+### 2. Credentials Management
+- Database credentials have been moved to environment variables
+- Sensitive information is no longer hardcoded in source code
+- `.env` file is excluded from version control
+
+### 3. Error Handling
+- All database queries now have proper error handling
+- Errors are logged server-side without exposing sensitive information to clients
+
+### 4. Setup Instructions
+
+Before running the application, create a `.env` file in the root directory with the following variables:
+
+```bash
+DB_HOST=your_database_host
+DB_USER=your_database_user
+DB_PASSWORD=your_database_password
+DB_NAME=your_database_name
+PORT=3001
+```
+
+You can copy `.env.example` as a template.
+
 ## Available Scripts
 
 In the project directory, you can run:
