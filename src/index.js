@@ -1,5 +1,5 @@
 import React from 'react';
-import ReactDOM from 'react-dom';
+import ReactDOM from 'react-dom/client';
 
 import { BrowserRouter as Router, Routes, Route} from "react-router-dom";
 
@@ -17,13 +17,13 @@ const Routing = () => {
     <Router>
       
         <Routes>
-          <Route exact path="/" element={<Homepage />} />
-          <Route exact path="/home" element={<Homepage />} />
-          <Route exact path="/about/:id" element={<About />} />
-          <Route exact path="/map" element={<Plan />} />
-          <Route exact path="/liste_lieux" element={<ListeLieux />}  />
-          <Route exact path="/liste_lieux/:param" key={Date.now()}  element={<ListeLieux />} />
-          <Route exact path='/cheat' element={<CheatMap />} />
+          <Route path="/" element={<Homepage />} />
+          <Route path="/home" element={<Homepage />} />
+          <Route path="/about/:id" element={<About />} />
+          <Route path="/map" element={<Plan />} />
+          <Route path="/liste_lieux" element={<ListeLieux />}  />
+          <Route path="/liste_lieux/:param" key={Date.now()}  element={<ListeLieux />} />
+          <Route path='/cheat' element={<CheatMap />} />
         </Routes>
       <Footer />
     </Router>
@@ -31,9 +31,9 @@ const Routing = () => {
 }
 
 
-ReactDOM.render(
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(
   <React.StrictMode>
     <Routing />
-  </React.StrictMode>,
-  document.getElementById('root')
+  </React.StrictMode>
 );
