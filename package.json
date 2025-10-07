@@ -42,5 +42,16 @@
       "last 1 firefox version",
       "last 1 safari version"
     ]
+  },
+  "overrides": {
+    "ws": "^8.18.0",
+    "form-data": "^4.0.1",
+    "tough-cookie": "^5.0.0",
+    "tmp": "^0.2.3",
+    "postcss": "^8.4.31",
+    "nth-check": "^2.1.1",
+    "svgo": "^3.0.0",
+    "webpack-dev-server": "^5.2.2",
+    "request": "npm:@cypress/request@^3.0.5"
   }
 }
