@@ -1,5 +1,7 @@
 # Dependencies
-node_modules/
+# node_modules/ - intentionally tracked in git per project requirements
+# However, exclude cache and build artifacts within node_modules
+node_modules/.cache/
 /.pnp
 .pnp.js
 
