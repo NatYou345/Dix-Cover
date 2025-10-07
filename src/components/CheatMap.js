@@ -4,7 +4,6 @@ import Button from "react-bootstrap/Button";
 import Card from "react-bootstrap/Card";
 import {Link} from 'react-router-dom';
 import React from "react";
-import Axios from "axios"; //import inutile en utilisant JSON, necessaire en utilisant MySQL
 import  L from 'leaflet';
 
 import DB from '../json/Lieux.json'
@@ -17,7 +16,6 @@ export default function MyMap() {
   
   const [userlong, setUserlong] = useState("6");
   const [userlat, setUserlat] = useState("49");
-  const [zoom , setZoom] = useState("14"); // changement de zoom via state testé, mais valeur dans la map leaflet non mutables -> idée abandonnée
   const [nom, setNom] = useState([]);
   const ref = useRef(null);
 
@@ -78,7 +76,7 @@ export default function MyMap() {
       let difflat = 0;
       let difflong = 0;
 
-      {nom.map((val) => {
+      nom.map((val) => {
         difflong = userlong - val.Longitude;
         difflat = userlat - val.Latitude;
 
@@ -90,9 +88,9 @@ export default function MyMap() {
         ){
           console.log("Proche du lieu : "+val.Nom);
           window.navigator.vibrate(100);
-        } 
-        });
-      }
+        }
+        return null;
+      });
     }, 1000);
     return () => clearInterval(interval);    
   });
@@ -114,7 +112,7 @@ export default function MyMap() {
       <MapContainer
         className="map-container"
         center={[49.1193089, 6.1757156]}
-        zoom={zoom}
+        zoom={14}
         style={{ height: "100vh", width: "100vw"}}>
        
         <TileLayer ref={ref} url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png" />

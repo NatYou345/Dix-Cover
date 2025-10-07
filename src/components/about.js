@@ -3,7 +3,6 @@ import {useEffect, useState} from 'react';
 import { useParams } from 'react-router';
 import parse from 'html-react-parser';
 import React from 'react';
-import Axios from 'axios';
 
 import DB from '../json/Lieux.json';
 import './style/about.css';
@@ -33,10 +32,11 @@ export default function About() {
                 BDD.push(val);
                 
             }
-            setBatiment(BDD);
+            return null;
         })
+        setBatiment(BDD);
         
-    }, [])
+    }, [id])
 
     return (
         <>
