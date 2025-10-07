@@ -3,7 +3,6 @@ import Button from "react-bootstrap/Button";
 import { useState, useEffect } from 'react';
 import parse from 'html-react-parser';
 import React from 'react';
-import Axios from 'axios'; //import inutile en utilisant JSON, necessaire en utilisant MySQL
 
 import Recherche from './recherche';
 import DB from '../json/Lieux.json';
@@ -34,8 +33,9 @@ export default function Liste_Lieux() {
                 if(val.Nom.includes(param)){
                     BDD.push(val)
                 }
-                setBatiment(BDD);
+                return null;
             })
+            setBatiment(BDD);
         }
         else{
             // CODE A UTILISER SI ON UTILISE UN SERVER ( MY SQL )
@@ -50,7 +50,7 @@ export default function Liste_Lieux() {
         setBatiment(DB);
         setSearchBar(true)
         };
-    }, []);
+    }, [param]);
 
     function checkSearchBar(){
         if(searchBar===true){
