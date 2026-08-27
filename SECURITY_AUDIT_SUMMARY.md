@@ -34,17 +34,12 @@ A comprehensive security audit was performed on the Dix-Cover application, ident
 
 **Description**: Database credentials were hardcoded in source code and exposed in git history.
 
-**Exposed Credentials**:
-```
-Host: devbdd.iutmetz.univ-lorraine.fr
-User: clause11u_appli
-Password: 32005657
-Database: clause11u_tourisme
-```
+**Exposed Credentials**: Database connection details were previously committed.
+The affected database credentials must be rotated outside this repository.
 
 **Fix**: Moved credentials to environment variables using dotenv.
 
-**⚠️ ACTION REQUIRED**: These credentials MUST be rotated immediately as they remain visible in git history.
+**⚠️ ACTION REQUIRED**: Previously exposed credentials MUST be rotated immediately. Do not store replacement credentials in this repository.
 
 ---
 
@@ -154,7 +149,7 @@ These fixes address:
 ### 🚨 CRITICAL - MUST DO IMMEDIATELY:
 
 1. **Rotate Database Credentials**
-   - Change password for user `clause11u_appli`
+   - Rotate the previously exposed database user credentials
    - Update `.env` file with new credentials
    - Review database logs for unauthorized access
 

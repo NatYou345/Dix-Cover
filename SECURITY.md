@@ -49,10 +49,10 @@ GET /getData/Recherche/'; DROP TABLE Lieux;--
 ```javascript
 // BEFORE (VULNERABLE):
 var con = mysql.createPool({
-    host: "devbdd.iutmetz.univ-lorraine.fr",
-    user: "clause11u_appli",
-    password: "32005657",
-    database: "clause11u_tourisme"
+    host: "database-host",
+    user: "database-user",
+    password: "database-password",
+    database: "database-name"
 });
 ```
 
@@ -72,7 +72,7 @@ var con = mysql.createPool({
 - Created `.env` file for local development (excluded from git)
 - Created `.env.example` as a template
 - Added `.gitignore` to prevent committing sensitive files
-- **IMPORTANT**: The exposed credentials in git history should be rotated immediately
+- **IMPORTANT**: Any credentials previously exposed in git history must be rotated immediately
 
 **Impact**: Prevents unauthorized access to the database with the exposed credentials.
 
