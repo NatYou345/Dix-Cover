@@ -12,7 +12,7 @@
     "cordova": "^13.0.0",
     "cors": "^2.8.5",
     "dotenv": "^17.2.3",
-    "html-react-parser": "^5.2.7",
+    "html-react-parser": "^6.1.7",
     "leaflet": "^1.9.4",
     "mysql": "^2.18.1",
     "react": "^19.2.0",
