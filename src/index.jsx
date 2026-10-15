@@ -12,7 +12,7 @@ import About from './components/about';
 import Plan from './components/Plan';
 
 
-const Routing = () => {
+export const Routing = () => {
   return(
     <Router>
       
