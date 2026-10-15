@@ -29,6 +29,7 @@ app.set("trust proxy", false);
 app.use(helmet());
 app.use(hpp());
 app.use(compression());
+app.use(cors(corsOptions));
 app.use(
   rateLimit({
     windowMs: 15 * 60 * 1000,
@@ -46,8 +47,6 @@ const con = mysql.createPool({
     connectionLimit: Number(process.env.DB_CONNECTION_LIMIT || 10),
     multipleStatements: false,
   });
-
-app.use(cors(corsOptions));
 app.use(express.json({ limit: "10kb" }));
 
 // Input validation middleware
