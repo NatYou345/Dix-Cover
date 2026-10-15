@@ -25,7 +25,7 @@ const corsOptions = {
   optionsSuccessStatus: 200,
 };
 
-app.set("trust proxy", 1);
+app.set("trust proxy", false);
 app.use(helmet());
 app.use(hpp());
 app.use(compression());
