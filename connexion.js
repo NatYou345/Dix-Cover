@@ -79,9 +79,11 @@ app.get("/getData", (req, res) =>{
   });
 });
 
-app.get("/getData/:id", validateId, (req,res)=>{
-  const sqlSelect = "SELECT * FROM Lieux WHERE Id = ?";
-  con.query(sqlSelect, [req.params.id], (err, result)=> {
+app.get("/getData/Recherche{/:query}", validateQuery, (req, res)=>{
+  const sqlSelect = "SELECT * FROM Lieux WHERE Nom LIKE ?";
+  const searchTerm = `%${req.params.query || ''}%`;
+  
+  con.query(sqlSelect, [searchTerm], (err, result)=> {
     if (err) {
       console.error('Database error:', err);
       return res.status(500).json({ error: 'Database error' });
@@ -90,11 +92,9 @@ app.get("/getData/:id", validateId, (req,res)=>{
   })
 })
 
-app.get("/getData/Recherche/:query?", validateQuery, (req, res)=>{
-  const sqlSelect = "SELECT * FROM Lieux WHERE Nom LIKE ?";
-  const searchTerm = `%${req.params.query || ''}%`;
-  
-  con.query(sqlSelect, [searchTerm], (err, result)=> {
+app.get("/getData/:id", validateId, (req,res)=>{
+  const sqlSelect = "SELECT * FROM Lieux WHERE Id = ?";
+  con.query(sqlSelect, [req.params.id], (err, result)=> {
     if (err) {
       console.error('Database error:', err);
       return res.status(500).json({ error: 'Database error' });
