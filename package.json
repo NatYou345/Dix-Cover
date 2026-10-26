@@ -16,7 +16,7 @@
     "express-rate-limit": "^8.1.0",
     "helmet": "^8.1.0",
     "hpp": "^0.2.3",
-    "html-react-parser": "^6.1.8",
+    "html-react-parser": "^6.1.9",
     "leaflet": "^1.9.4",
     "mysql": "^2.18.1",
     "react": "^19.3.1",
